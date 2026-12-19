@@ -116,70 +116,72 @@ b.src=a;document.head.appendChild(b)}}}}}else b='window.eaglercraftXOpts.contain
 <script>(()=>{const t=setInterval(()=>{if(document.querySelector("canvas")){clearInterval(t);
 try{
 (() => {
-  const st = { "ZX Watermark": 1, "FPS & CPS": 1, "Keystrokes": 1, "Crosshair+": 1, "Mace Smash": 1, "Wind Charge": 1, "Trial Timer": 0, "Zoom (C)": 1, "Night Vision": 0, "Synth SFX": 1 }, el = {}, actx = new (window.AudioContext || window.webkitAudioContext)();
-  const sfx = (f, t = "sine", d = .08) => { if (!st["Synth SFX"]) return; if (actx.state === "suspended") actx.resume(); const o = actx.createOscillator(), g = actx.createGain(); o.type = t; o.frequency.setValueAtTime(f, actx.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.4, actx.currentTime + d); g.gain.setValueAtTime(.08, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + d); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d); };
+  const SAVE_KEY = "zx_mods_v2";
+  const def = { "ZX Watermark": 1, "FPS & CPS": 1, "Keystrokes": 1, "Crosshair+": 1, "Auto-Sprint": 1, "Zoom (C)": 1, "Fullbright": 0, "Hit Vignette": 1, "Cinema Bars": 0, "Synth SFX": 1 };
+  const st = Object.assign({}, def, JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")), el = {}, actx = new (window.AudioContext || window.webkitAudioContext)();
+  const save = () => localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+  const sfx = (f, t = "sine", d = .07) => { if (!st["Synth SFX"]) return; if (actx.state === "suspended") actx.resume(); const o = actx.createOscillator(), g = actx.createGain(); o.type = t; o.frequency.setValueAtTime(f, actx.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.4, actx.currentTime + d); g.gain.setValueAtTime(.07, actx.currentTime); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + d); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d); };
   const add = (tag, css, html = "", parent = document.body) => { const e = document.createElement(tag); if (css) e.style.cssText = css; if (html) e.innerHTML = html; parent.appendChild(e); return e; };
 
-  add("style", "", `#zx-gui{position:fixed;inset:0;background:rgba(7,8,14,.68);backdrop-filter:blur(3px);z-index:99998;display:none;font:12px monospace;user-select:none}.zx-win{position:absolute;width:180px;background:rgba(13,15,24,.96);border:1px solid #7c3aed;border-radius:6px;box-shadow:0 8px 24px #000}.zx-hdr{background:linear-gradient(90deg,#5b21b6,#1e1b4b);color:#fff;padding:7px 9px;font-weight:700;cursor:move;border-bottom:1px solid #7c3aed;border-radius:5px 5px 0 0;display:flex;justify-content:space-between}.zx-mod{padding:6px 9px;color:#cbd5e1;cursor:pointer;border-bottom:1px solid rgba(124,58,237,.18);display:flex;justify-content:space-between}.zx-mod:hover{background:rgba(124,58,237,.25);color:#fff}.zx-mod.on{background:rgba(124,58,237,.48);color:#fff;font-weight:700;border-left:3px solid #22d3ee}#zx-arr{position:fixed;top:10px;right:10px;text-align:right;font:bold 13px monospace;color:#22d3ee;z-index:9990;pointer-events:none;text-shadow:0 0 8px #22d3ee}.zx-zoom{transform:scale(2.3)!important;transition:transform .14s!important}.zx-nv{filter:brightness(1.45) contrast(1.15) saturate(1.25)!important}`, document.head);
+  add("style", "", `#zx-gui{position:fixed;inset:0;background:rgba(7,8,14,.7);backdrop-filter:blur(4px);z-index:99998;display:none;font:12px monospace;user-select:none}.zx-win{position:absolute;width:185px;background:rgba(13,15,24,.96);border:1px solid #7c3aed;border-radius:6px;box-shadow:0 8px 24px #000}.zx-hdr{background:linear-gradient(90deg,#5b21b6,#1e1b4b);color:#fff;padding:7px 9px;font-weight:700;cursor:move;border-bottom:1px solid #7c3aed;border-radius:5px 5px 0 0;display:flex;justify-content:space-between}.zx-mod{padding:6px 9px;color:#cbd5e1;cursor:pointer;border-bottom:1px solid rgba(124,58,237,.18);display:flex;justify-content:space-between}.zx-mod:hover{background:rgba(124,58,237,.25);color:#fff}.zx-mod.on{background:rgba(124,58,237,.48);color:#fff;font-weight:700;border-left:3px solid #22d3ee}#zx-arr{position:fixed;top:10px;right:10px;text-align:right;font:bold 13px monospace;color:#22d3ee;z-index:9990;pointer-events:none;text-shadow:0 0 8px #22d3ee}.zx-zoom{transform:scale(2.3)!important;transition:transform .14s!important}.zx-fb{filter:brightness(1.55) contrast(1.1)!important}`, document.head);
 
   const arr = add("div", ""); arr.id = "zx-arr";
-  const box = "position:fixed;left:10px;background:rgba(13,15,24,.9);border:1px solid #7c3aed;color:#e2e8f0;padding:4px 10px;border-radius:5px;font:12px monospace;z-index:9990;pointer-events:none;";
+  const box = "position:fixed;left:10px;background:rgba(13,15,24,.88);border:1px solid #7c3aed;color:#e2e8f0;padding:4px 10px;border-radius:5px;font:12px monospace;z-index:9990;pointer-events:none;";
   el["ZX Watermark"] = add("div", box + "top:10px;box-shadow:0 0 12px rgba(124,58,237,.4)", `<b style="color:#a855f7">XCLIENT-ZX</b> <span style="color:#22d3ee"></span>`);
   el["FPS & CPS"] = add("div", box + "top:40px");
-  el["Mace Smash"] = add("div", box + "top:70px;border-color:#22d3ee;color:#22d3ee", `MACE: <b id="zx-m">GROUNDED</b>`);
-  el["Wind Charge"] = add("div", box + "top:100px;color:#e9d5ff", "WIND CHARGE: READY");
-  el["Trial Timer"] = add("div", box + "top:130px;border-color:#f43f5e;color:#fda4af;display:none");
+  el["Auto-Sprint"] = add("div", box + "top:70px;border-color:#22d3ee;color:#22d3ee", "SPRINT: [LOCKED]");
   el["Crosshair+"] = add("div", "position:fixed;top:50%;left:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:1px solid #a855f7;border-radius:50%;z-index:9990;pointer-events:none", `<div style="position:absolute;top:50%;left:-4px;right:-4px;height:2px;background:#22d3ee;transform:translateY(-50%)"></div><div style="position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#22d3ee;transform:translateX(-50%)"></div>`);
   el["Keystrokes"] = add("div", "position:fixed;bottom:14px;left:14px;font:bold 11px monospace;color:#fff;z-index:9990;pointer-events:none", `<div style="display:grid;grid-template-columns:repeat(3,30px);gap:3px;text-align:center"><div style="grid-column:2" id="zx-w">W</div><div id="zx-a">A</div><div id="zx-s">S</div><div id="zx-d">D</div><div style="grid-column:1/4;margin-top:2px" id="zx-space">SPACE</div></div>`);
   el["Keystrokes"].querySelectorAll("div[id]").forEach(k => k.style.cssText += ";background:rgba(13,15,24,.9);border:1px solid #7c3aed;padding:5px 0;border-radius:4px");
+  el["Cinema Bars"] = add("div", "position:fixed;inset:0;pointer-events:none;z-index:9985;display:none", `<div style="position:fixed;top:0;left:0;right:0;height:9vh;background:#000"></div><div style="position:fixed;bottom:0;left:0;right:0;height:9vh;background:#000"></div>`);
+  const vig = add("div", "position:fixed;inset:0;pointer-events:none;z-index:9986;box-shadow:inset 0 0 60px rgba(124,58,237,0);transition:box-shadow .12s");
 
-  let frames = 0, last = performance.now(), fps = 60, clicks = [], wc = 0, air = 0, trial = performance.now() + 18e5, zoom = false;
+  let frames = 0, last = performance.now(), fps = 60, clicks = [], zoom = false, wDown = false;
   const loop = now => { frames++; if (now - last >= 1e3) { fps = frames; frames = 0; last = now; } clicks = clicks.filter(t => now - t <= 1e3); el["FPS & CPS"].textContent = `FPS: ${fps} | CPS: ${clicks.length}`; requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-
-  setInterval(() => {
-    const now = performance.now();
-    if (st["Wind Charge"]) { const r = Math.max(0, (wc - now) / 1e3); el["Wind Charge"].textContent = r > 0 ? `WIND CHARGE: ${r.toFixed(1)}s` : "WIND CHARGE: READY"; }
-    if (st["Mace Smash"]) { const m = document.getElementById("zx-m"); if (air > 0) { const t = (now - air) / 1e3; m.textContent = t > .6 ? `LETHAL (${t.toFixed(1)}s)` : `AIR (${t.toFixed(1)}s)`; m.style.color = t > .6 ? "#f43f5e" : "#22d3ee"; } else { m.textContent = "GROUNDED"; m.style.color = "#22d3ee"; } }
-    if (st["Trial Timer"]) { const l = Math.max(0, Math.floor((trial - now) / 1e3)); el["Trial Timer"].textContent = `TRIAL: ${String(Math.floor(l / 60)).padStart(2, "0")}:${String(l % 60).padStart(2, "0")} [T: Reset]`; }
-  }, 50);
 
   const gui = add("div", "", `<div style="position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0d1117;border:1px solid #7c3aed;border-radius:6px;padding:6px 12px;display:flex;gap:8px;align-items:center"><b style="color:#a855f7">XCLIENT-ZX</b><input id="zx-q" type="text" placeholder="Search..." style="background:#161b22;border:1px solid #30363d;color:#fff;padding:4px 8px;border-radius:4px;font:12px monospace;outline:none"></div><div style="position:fixed;bottom:12px;right:14px;color:#a855f7;font-weight:bold">Press <b>Right Shift</b> or <b>\\</b> to close</div>`);
   gui.id = "zx-gui";
 
-  const cats = { "ZX Render": ["ZX Watermark", "FPS & CPS", "Keystrokes", "Crosshair+"], "1.20.6 Combat": ["Mace Smash", "Wind Charge", "Trial Timer"], "Vision & SFX": ["Zoom (C)", "Night Vision", "Synth SFX"] }, btns = [];
+  const cats = { "HUD & Render": ["ZX Watermark", "FPS & CPS", "Keystrokes", "Crosshair+"], "Movement & Utility": ["Auto-Sprint", "Zoom (C)", "Fullbright"], "Visual FX & Audio": ["Hit Vignette", "Cinema Bars", "Synth SFX"] }, btns = [];
   let x = 35;
   for (const [cat, mods] of Object.entries(cats)) {
-    const win = add("div", `left:${x}px;top:65px`, `<div class="zx-hdr"><span>${cat}</span><span>+</span></div>`, gui); win.className = "zx-win"; x += 195;
+    const win = add("div", `left:${x}px;top:65px`, `<div class="zx-hdr"><span>${cat}</span><span>+</span></div>`, gui); win.className = "zx-win"; x += 200;
     let dx = 0, dy = 0, drag = false;
     win.firstChild.onmousedown = e => { drag = true; dx = e.clientX - win.offsetLeft; dy = e.clientY - win.offsetTop; };
     window.addEventListener("mousemove", e => { if (drag) { win.style.left = (e.clientX - dx) + "px"; win.style.top = (e.clientY - dy) + "px"; } });
     window.addEventListener("mouseup", () => drag = false);
     mods.forEach(m => {
       const b = add("div", "", `<span>${m}</span><span>${st[m] ? "ON" : "OFF"}</span>`, win); b.className = "zx-mod" + (st[m] ? " on" : "");
-      b.onclick = () => { st[m] = st[m] ? 0 : 1; b.classList.toggle("on", !!st[m]); b.lastChild.textContent = st[m] ? "ON" : "OFF"; sfx(st[m] ? 520 : 320); sync(); };
+      b.onclick = () => { st[m] = st[m] ? 0 : 1; b.classList.toggle("on", !!st[m]); b.lastChild.textContent = st[m] ? "ON" : "OFF"; sfx(st[m] ? 520 : 320); save(); sync(); };
       btns.push({ n: m.toLowerCase(), e: b });
     });
   }
 
   document.getElementById("zx-q").oninput = e => { const q = e.target.value.toLowerCase().trim(); btns.forEach(b => b.e.style.display = b.n.includes(q) ? "flex" : "none"); };
-  function sync() { for (const k in st) if (el[k]) el[k].style.display = st[k] ? "block" : "none"; const cv = document.querySelector("canvas"); if (cv) cv.classList.toggle("zx-nv", !!st["Night Vision"]); arr.innerHTML = Object.keys(st).filter(k => st[k]).map(k => `<div>${k} <span style="color:#a855f7">&lt;</span></div>`).join(""); }
+  function sync() { for (const k in st) if (el[k]) el[k].style.display = st[k] ? "block" : "none"; const cv = document.querySelector("canvas"); if (cv) cv.classList.toggle("zx-fb", !!st["Fullbright"]); arr.innerHTML = Object.keys(st).filter(k => st[k]).map(k => `<div>${k} <span style="color:#a855f7">&lt;</span></div>`).join(""); }
   sync();
 
-  window.addEventListener("mousedown", e => { if (e.button === 0) clicks.push(performance.now()); if (e.button === 2 && st["Wind Charge"] && performance.now() > wc) { wc = performance.now() + 500; sfx(620, "triangle", .12); } });
+  window.addEventListener("mousedown", e => {
+    if (e.button === 0) {
+      clicks.push(performance.now());
+      if (st["Hit Vignette"]) { vig.style.boxShadow = "inset 0 0 65px rgba(34,211,238,.45)"; setTimeout(() => vig.style.boxShadow = "inset 0 0 60px rgba(124,58,237,0)", 110); }
+    }
+  });
+
   window.addEventListener("keydown", e => {
     if (document.activeElement === document.getElementById("zx-q")) return;
     const k = e.key.toLowerCase();
     if (e.code === "ShiftRight" || e.key === "\\") { const o = gui.style.display === "block"; gui.style.display = o ? "none" : "block"; sfx(o ? 280 : 440, "triangle", .09); if (!o && document.pointerLockElement) document.exitPointerLock(); }
     if (k === "c" && st["Zoom (C)"] && !zoom) { zoom = true; document.querySelector("canvas")?.classList.add("zx-zoom"); }
-    if (e.code === "Space" && air === 0) air = performance.now();
-    if (k === "t" && st["Trial Timer"]) { trial = performance.now() + 18e5; sfx(700); }
+    if (k === "w" && st["Auto-Sprint"] && !wDown) { wDown = true; document.querySelector("canvas")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Control", code: "ControlLeft", keyCode: 17, bubbles: true })); }
     const kel = document.getElementById(e.code === "Space" ? "zx-space" : "zx-" + k); if (kel) kel.style.background = "#7c3aed";
   });
+
   window.addEventListener("keyup", e => {
     const k = e.key.toLowerCase();
     if (k === "c" && zoom) { zoom = false; document.querySelector("canvas")?.classList.remove("zx-zoom"); }
-    if (e.code === "Space") air = 0;
+    if (k === "w" && wDown) { wDown = false; document.querySelector("canvas")?.dispatchEvent(new KeyboardEvent("keyup", { key: "Control", code: "ControlLeft", keyCode: 17, bubbles: true })); }
     const kel = document.getElementById(e.code === "Space" ? "zx-space" : "zx-" + k); if (kel) kel.style.background = "rgba(13,15,24,.9)";
   });
 })();
